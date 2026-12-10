@@ -1,0 +1,304 @@
+:root {
+  --cel: clamp(84px, 22vw, 140px);
+  --goud: #ffd23f;
+  --goud-donker: #b8860b;
+  --rood: #c3102b;
+  --rood-donker: #6d0015;
+  --led: #ff3b30;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at top, #4a1070 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, #0a3d62 0%, transparent 60%),
+    #120822;
+  display: flex;
+  justify-content: center;
+  padding: 18px 10px 30px;
+}
+
+/* ---------- Kast ---------- */
+.kast {
+  width: 100%;
+  max-width: 620px;
+  padding: 18px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #e0233f 0%, var(--rood) 40%, var(--rood-donker) 100%);
+  border: 6px solid var(--goud-donker);
+  box-shadow:
+    0 0 0 3px var(--goud) inset,
+    0 20px 60px rgba(0,0,0,.6),
+    0 0 80px rgba(255, 60, 90, .25);
+}
+
+/* ---------- Lichtkrant ---------- */
+.lichtkrant {
+  text-align: center;
+  background: #1a0610;
+  border-radius: 16px;
+  padding: 8px 10px;
+  border: 3px solid var(--goud-donker);
+}
+.lichtkrant h1 {
+  margin: 4px 0;
+  font-size: clamp(28px, 8vw, 52px);
+  letter-spacing: 3px;
+  font-weight: 900;
+  color: var(--goud);
+  text-shadow: 0 0 6px #ff9d00, 0 0 18px #ff6a00, 3px 3px 0 #7a2b00;
+}
+.lichtkrant h1 span { color: #fff; text-shadow: 0 0 8px #ff2d55, 0 0 20px #ff2d55, 3px 3px 0 #7a0020; }
+
+.lampjes {
+  height: 12px;
+  background-image: radial-gradient(circle, #fff6b0 0 3px, #ffb300 4px, transparent 5.5px);
+  background-size: 20px 12px;
+  animation: lampjes 0.8s steps(2) infinite;
+}
+@keyframes lampjes { to { background-position: 20px 0; } }
+.kast.feest .lampjes { animation-duration: .2s; filter: hue-rotate(120deg) brightness(1.4); }
+
+/* ---------- Tellers ---------- */
+.tellers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+.teller {
+  background: #0b0b0b;
+  border: 3px solid #333;
+  border-radius: 10px;
+  padding: 6px 8px;
+  text-align: center;
+  box-shadow: inset 0 0 12px #000;
+}
+.teller label { display: block; font-size: 11px; letter-spacing: 2px; color: #aaa; }
+.teller output {
+  display: block;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: clamp(20px, 6vw, 30px);
+  color: var(--led);
+  text-shadow: 0 0 8px var(--led);
+}
+#winst { color: #39ff14; text-shadow: 0 0 8px #39ff14; }
+
+/* ---------- Rollen ---------- */
+.venster {
+  position: relative;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(#2b2b2b, #0e0e0e);
+  border: 4px solid var(--goud-donker);
+  box-shadow: inset 0 0 20px #000;
+}
+.rollen {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.rol {
+  position: relative;
+  width: var(--cel);
+  height: calc(var(--cel) * 3);
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #c9c9c9, #fff 30%, #fff 70%, #c9c9c9);
+}
+/* schaduw boven en onder voor het "cilinder"-effect */
+.rol::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.65), transparent 28%, transparent 72%, rgba(0,0,0,.65));
+}
+.rol.vast { box-shadow: 0 0 0 4px #39ff14, 0 0 20px #39ff14; }
+
+.strook { will-change: transform; }
+.strook.draait { filter: blur(1.6px); }
+
+.cel {
+  width: var(--cel);
+  height: var(--cel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12%;
+}
+.cel img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.cel img.foto {
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--goud);
+  box-shadow: 0 2px 6px rgba(0,0,0,.4);
+}
+.cel .tekst { color: #333; font-weight: bold; text-align: center; }
+.cel.winnaar img { animation: pulseer .5s ease-in-out infinite alternate; }
+@keyframes pulseer {
+  from { transform: scale(1); filter: drop-shadow(0 0 0 gold); }
+  to   { transform: scale(1.15); filter: drop-shadow(0 0 12px gold); }
+}
+
+.winlijn {
+  position: absolute;
+  left: 4px; right: 4px;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  background: rgba(255, 30, 60, .85);
+  box-shadow: 0 0 8px #ff1e3c;
+  pointer-events: none;
+  border-radius: 2px;
+}
+.winlijn::before, .winlijn::after {
+  content: "";
+  position: absolute; top: -8px;
+  border: 10px solid transparent;
+}
+.winlijn::before { left: -8px; border-left-color: #ff1e3c; }
+.winlijn::after { right: -8px; border-right-color: #ff1e3c; }
+
+/* ---------- Knoppen ---------- */
+.knop {
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  color: #3a2300;
+  background: linear-gradient(#fff3a0, var(--goud) 45%, #e0a800);
+  box-shadow: 0 5px 0 #8a6000, 0 8px 14px rgba(0,0,0,.4);
+  transition: transform .05s, box-shadow .05s, filter .2s;
+}
+.knop:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #8a6000, 0 2px 4px rgba(0,0,0,.4); }
+.knop:disabled { filter: grayscale(.9) brightness(.6); cursor: not-allowed; }
+.knop:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.holds {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.hold {
+  width: var(--cel);
+  padding: 10px 0;
+  font-size: 16px;
+  letter-spacing: 2px;
+  background: linear-gradient(#ffffff, #d9d9d9);
+  color: #444;
+  box-shadow: 0 5px 0 #777, 0 8px 14px rgba(0,0,0,.4);
+}
+.hold.beschikbaar:not(:disabled) {
+  animation: knipper .6s steps(2) infinite;
+}
+@keyframes knipper {
+  0% { background: linear-gradient(#ffffff, #d9d9d9); }
+  50% { background: linear-gradient(#b6ff9c, #39d414); }
+}
+.hold.aan {
+  animation: none;
+  background: linear-gradient(#b6ff9c, #39d414);
+  color: #063b00;
+  box-shadow: 0 5px 0 #1d7a00, 0 0 18px #39ff14;
+}
+
+.melding {
+  min-height: 1.4em;
+  margin: 14px 0 6px;
+  text-align: center;
+  font-weight: bold;
+  font-size: clamp(15px, 4vw, 19px);
+  color: #fff;
+  text-shadow: 0 2px 3px rgba(0,0,0,.6);
+}
+.melding.winst { color: var(--goud); animation: pulseerTekst .4s ease-in-out infinite alternate; }
+@keyframes pulseerTekst { to { transform: scale(1.08); } }
+
+.bediening {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.inzetknoppen, .extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.extra { justify-content: flex-end; }
+.knop.klein { padding: 8px 12px; font-size: 18px; min-width: 42px; }
+.knop.bijvullen { font-size: 13px; }
+.knop.spin {
+  width: clamp(110px, 30vw, 150px);
+  height: clamp(110px, 30vw, 150px);
+  border-radius: 50%;
+  font-size: clamp(24px, 7vw, 34px);
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 2px 2px rgba(0,0,0,.5);
+  background: radial-gradient(circle at 35% 30%, #7dff6a, #18b000 55%, #0a6b00);
+  box-shadow: 0 7px 0 #064a00, 0 12px 20px rgba(0,0,0,.5), 0 0 0 5px var(--goud);
+}
+.knop.spin:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 #064a00, 0 4px 8px rgba(0,0,0,.5), 0 0 0 5px var(--goud); }
+
+/* ---------- Wintabel ---------- */
+.wintabel {
+  margin-top: 18px;
+  background: rgba(0,0,0,.35);
+  border-radius: 14px;
+  padding: 10px 14px 14px;
+  border: 2px solid rgba(255, 210, 63, .5);
+}
+.wintabel h2 { margin: 0 0 8px; font-size: 18px; color: var(--goud); text-align: center; }
+.wintabel h2 small { color: #ddd; font-weight: normal; font-size: 12px; }
+.wintabel table { width: 100%; border-collapse: collapse; }
+.wintabel td { padding: 4px 6px; }
+.wintabel tr { transition: background .2s; }
+.wintabel tr + tr td { border-top: 1px solid rgba(255,255,255,.1); }
+.wintabel tr.gewonnen { background: rgba(57, 255, 20, .3); }
+.wintabel .plaatjes { white-space: nowrap; }
+.wintabel .plaatjes img {
+  width: 30px; height: 30px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+.wintabel .plaatjes img.foto { object-fit: cover; border-radius: 50%; }
+.wintabel .leeg {
+  display: inline-block;
+  width: 30px; height: 30px;
+  vertical-align: middle;
+  margin-right: 2px;
+  text-align: center;
+  line-height: 30px;
+  opacity: .5;
+}
+.wintabel .naam { color: #eee; }
+.wintabel .bedrag { text-align: right; font-weight: bold; color: var(--goud); font-family: "Courier New", monospace; font-size: 17px; }
+
+.hulp { text-align: center; font-size: 12px; opacity: .7; margin: 14px 0 0; }
+
+@media (max-width: 420px) {
+  .kast { padding: 12px; }
+  .bediening { grid-template-columns: 1fr 1fr; }
+  .knop.spin { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .extra { justify-content: flex-end; }
+}

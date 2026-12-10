@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fruitautomaat</title>
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+  <main class="kast">
+    <header class="lichtkrant">
+      <div class="lampjes" aria-hidden="true"></div>
+      <h1>FRUIT<span>AUTOMAAT</span></h1>
+      <div class="lampjes" aria-hidden="true"></div>
+    </header>
+
+    <section class="tellers">
+      <div class="teller"><label>CREDITS</label><output id="credits">0</output></div>
+      <div class="teller"><label>INZET</label><output id="inzet">1</output></div>
+      <div class="teller"><label>WINST</label><output id="winst">0</output></div>
+    </section>
+
+    <section class="venster">
+      <div class="rollen" id="rollen"></div>
+      <div class="winlijn" aria-hidden="true"></div>
+    </section>
+
+    <div class="holds" id="holds"></div>
+
+    <p class="melding" id="melding" role="status">Druk op SPIN om te beginnen!</p>
+
+    <section class="bediening">
+      <div class="inzetknoppen">
+        <button class="knop klein" id="inzetMin" aria-label="Inzet lager">−</button>
+        <span>INZET</span>
+        <button class="knop klein" id="inzetPlus" aria-label="Inzet hoger">+</button>
+      </div>
+      <button class="knop spin" id="spin">SPIN</button>
+      <div class="extra">
+        <button class="knop klein" id="geluid" title="Geluid aan/uit">🔊</button>
+        <button class="knop klein bijvullen" id="bijvullen">Bijvullen</button>
+      </div>
+    </section>
+
+    <section class="wintabel">
+      <h2>Wintabel <small>(× inzet = credits)</small></h2>
+      <table id="wintabel"></table>
+    </section>
+
+    <p class="hulp">Spatie = spin · 1, 2, 3 = hold</p>
+  </main>
+
+  <script src="symbolen.js"></script>
+  <script src="spel.js"></script>
+</body>
+</html>
