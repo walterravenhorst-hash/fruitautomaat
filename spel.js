@@ -22,7 +22,8 @@
   };
 
   // ---------- Toestand ----------
-  const bewaard = JSON.parse(localStorage.getItem(OPSLAG) || "{}");
+  let bewaard = {};
+  try { bewaard = JSON.parse(localStorage.getItem(OPSLAG) || "{}") || {}; } catch (e) { /* geen opslag */ }
   const st = {
     credits: Number.isFinite(bewaard.credits) ? bewaard.credits : CFG.startCredits,
     inzetIdx: Math.min(bewaard.inzetIdx || 0, CFG.inzetten.length - 1),
@@ -33,8 +34,9 @@
     zicht: [],          // per rol: [boven, midden, onder] als symboolindex
   };
   const inzet = () => CFG.inzetten[st.inzetIdx];
-  const bewaar = () =>
-    localStorage.setItem(OPSLAG, JSON.stringify({ credits: st.credits, inzetIdx: st.inzetIdx, geluid: st.geluid }));
+  const bewaar = () => {
+    try { localStorage.setItem(OPSLAG, JSON.stringify({ credits: st.credits, inzetIdx: st.inzetIdx, geluid: st.geluid })); } catch (e) { /* geen opslag */ }
+  };
 
   // ---------- Willekeur met gewichten ----------
   const totaalGewicht = SYMBOLEN.reduce((s, x) => s + (x.gewicht || 1), 0);
